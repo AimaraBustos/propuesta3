@@ -492,7 +492,7 @@ let infoMode = 'login';
 function openInfoModal(mode) {
   infoMode = mode;
   if (mode === 'publish') {
-    infoModalTitle.textContent = 'Publicar Evento en vibra';
+    infoModalTitle.textContent = 'Publicar Evento en moment tickets';
     infoModalDesc.textContent = 'Cuéntanos sobre tu evento y nuestro equipo activará tu boletería en minutos.';
     infoField1Label.textContent = 'Nombre del evento';
     infoField1.type = 'text';
@@ -502,7 +502,7 @@ function openInfoModal(mode) {
     infoField2.placeholder = 'productora@correo.cl';
     infoSubmitBtn.textContent = 'Enviar solicitud';
   } else {
-    infoModalTitle.textContent = 'Ingresar a vibra';
+    infoModalTitle.textContent = 'Ingresar a moment tickets';
     infoModalDesc.textContent = 'Accede a tus entradas digitales y eventos favoritos.';
     infoField1Label.textContent = 'Correo electrónico';
     infoField1.type = 'email';
@@ -629,7 +629,7 @@ function setBackgroundTheme(theme) {
     btn.classList.toggle('active', btn.dataset.bgOpt === theme);
   });
   try {
-    localStorage.setItem('vibra_bg_theme', theme);
+    localStorage.setItem('moment_tickets_bg_theme', theme);
   } catch (_) {}
 }
 
@@ -641,7 +641,7 @@ bgButtons.forEach((btn) => {
 });
 
 try {
-  const savedBg = localStorage.getItem('vibra_bg_theme');
+  const savedBg = localStorage.getItem('moment_tickets_bg_theme');
   if (savedBg && ['aurora', 'ritmo', 'malla'].includes(savedBg)) {
     setBackgroundTheme(savedBg);
   }
