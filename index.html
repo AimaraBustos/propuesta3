@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vibra — Tickets & Experiencias | Vive los mejores eventos en directo</title>
+  <meta name="description" content="Conciertos, festivales, teatro, deportes y experiencias al aire libre en un solo lugar. Entradas 100% garantizadas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-bg="aurora">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <!-- Header / Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <div class="nav-left">
+        <a href="#" class="brand" aria-label="vibra inicio">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="8" fill="url(#vibraGrad)" />
+              <path d="M8.5 11.5C8.5 10.67 9.17 10 10 10H18C18.83 10 19.5 10.67 19.5 11.5V12.7C18.8 12.95 18.3 13.61 18.3 14.4C18.3 15.19 18.8 15.85 19.5 16.1V17.3C19.5 18.13 18.83 18.8 18 18.8H10C9.17 18.8 8.5 18.13 8.5 17.3V16.1C9.2 15.85 9.7 15.19 9.7 14.4C9.7 13.61 9.2 12.95 8.5 12.7V11.5Z" fill="#FFFFFF" />
+              <defs>
+                <linearGradient id="vibraGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8B5CF6" />
+                  <stop offset="1" stop-color="#6D28D9" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">vibra</span>
+            <span class="brand-sub">TICKETS &amp; EXPERIENCIAS</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Categorías principales">
+          <a href="#eventos" class="nav-link" data-filter-cat="Conciertos">Conciertos</a>
+          <a href="#eventos" class="nav-link" data-filter-cat="Festivales">Festivales</a>
+          <a href="#eventos" class="nav-link" data-filter-cat="Actividades">Actividades</a>
+          <a href="#eventos" class="nav-link" data-filter-cat="Teatro">Teatro &amp; Arte</a>
+          <a href="#eventos" class="nav-link" data-filter-cat="Deportes">Deportes</a>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <div class="nav-search">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="navSearchInput" placeholder="Busca artistas, eventos, ciudades..." aria-label="Buscar artistas, eventos o ciudades" />
+        </div>
+
+        <div class="location-wrapper">
+          <button type="button" class="location-btn" id="locationBtn" aria-expanded="false" aria-haspopup="listbox">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span id="currentCityLabel">Santiago, CL</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <ul class="location-menu" id="locationMenu" role="listbox" hidden>
+            <li role="option" data-city="Santiago, CL" class="active">Santiago, CL</li>
+            <li role="option" data-city="Viña del Mar, CL">Viña del Mar, CL</li>
+            <li role="option" data-city="Valparaíso, CL">Valparaíso, CL</li>
+            <li role="option" data-city="Concepción, CL">Concepción, CL</li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn-text" id="publishBtn">Publicar Evento</button>
+
+        <button type="button" class="cart-btn" id="cartBtn" aria-label="Abrir carrito de compras">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="cart-label">Carrito</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button type="button" class="btn-outline" id="loginBtn">Ingresar</button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer menu -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#eventos" class="mobile-nav-link" data-filter-cat="Conciertos">Conciertos</a>
+      <a href="#eventos" class="mobile-nav-link" data-filter-cat="Festivales">Festivales</a>
+      <a href="#eventos" class="mobile-nav-link" data-filter-cat="Actividades">Actividades</a>
+      <a href="#eventos" class="mobile-nav-link" data-filter-cat="Teatro">Teatro &amp; Arte</a>
+      <a href="#eventos" class="mobile-nav-link" data-filter-cat="Deportes">Deportes</a>
+      <div class="mobile-nav-actions">
+        <button type="button" class="btn-text" id="mobilePublishBtn">Publicar Evento</button>
+        <button type="button" class="btn-outline" id="mobileLoginBtn">Ingresar</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">VIVE LOS MEJORES EVENTOS <span class="hero-accent">EN DIRECTO.</span></h1>
+          <p class="hero-subtitle">Conciertos, festivales y actividades en un solo lugar</p>
+
+          <!-- Search Filter Box -->
+          <form class="search-card" id="heroSearchForm">
+            <div class="search-field search-field-wide">
+              <input type="text" id="heroQuery" placeholder="¿Qué quieres ver?" aria-label="¿Qué quieres ver?" />
+            </div>
+            <div class="search-divider" aria-hidden="true"></div>
+            <div class="search-field">
+              <input type="text" id="heroVenue" placeholder="Ciudad / Recinto" aria-label="Ciudad o Recinto" />
+            </div>
+            <div class="search-divider" aria-hidden="true"></div>
+            <div class="search-field search-field-sm">
+              <select id="heroDate" aria-label="Fecha">
+                <option value="">Fecha</option>
+                <option value="Marzo">Marzo 2027</option>
+                <option value="Abril">Abril 2027</option>
+                <option value="Mayo">Mayo 2027</option>
+              </select>
+            </div>
+            <div class="search-divider" aria-hidden="true"></div>
+            <div class="search-field search-field-sm">
+              <select id="heroCategory" aria-label="Categoría">
+                <option value="">Categoría</option>
+                <option value="Conciertos">Conciertos</option>
+                <option value="Festivales">Festivales</option>
+                <option value="Teatro">Teatro &amp; Cultura</option>
+                <option value="Actividades">Aire Libre</option>
+                <option value="Deportes">Deportes</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary search-submit">
+              Buscar Eventos <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <p class="hero-trust">
+            <span class="trust-bolt" aria-hidden="true">⚡</span>
+            <strong>+1,500 eventos disponibles hoy</strong> • Entradas 100% garantizadas
+          </p>
+
+          <!-- Category Quick Pills -->
+          <div class="category-pills" role="group" aria-label="Filtros rápidos de categoría">
+            <button type="button" class="pill-btn" data-pill="Conciertos">
+              <span class="pill-ico">🎵</span> Conciertos
+            </button>
+            <button type="button" class="pill-btn" data-pill="Festivales">
+              <span class="pill-ico">🎪</span> Festivales
+            </button>
+            <button type="button" class="pill-btn" data-pill="Teatro">
+              <span class="pill-ico">🎭</span> Teatro
+            </button>
+            <button type="button" class="pill-btn" data-pill="Deportes">
+              <span class="pill-ico">⚽</span> Deportes
+            </button>
+            <button type="button" class="pill-btn" data-pill="Actividades">
+              <span class="pill-ico">🌲</span> Aire Libre
+            </button>
+            <button type="button" class="pill-btn" data-pill="Experiencias">
+              <span class="pill-ico">✨</span> Experiencias
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Collage -->
+        <div class="hero-collage" aria-label="Eventos destacados de la semana">
+          <div class="collage-card collage-back-1">
+            <img src="assets/event-1.jpg" alt="Escenario iluminado" />
+          </div>
+          <div class="collage-card collage-back-2">
+            <img src="assets/event-3.jpg" alt="Público disfrutando de festival" />
+          </div>
+          <div class="collage-card collage-main">
+            <img src="assets/hero-1.jpg" alt="Santiago Open Air 2027" />
+            <div class="collage-overlay">
+              <span class="collage-caption">Santiago Open Air 2027</span>
+            </div>
+          </div>
+          <div class="collage-card collage-top-right">
+            <img src="assets/event-2.jpg" alt="Teatro y orquesta sinfónica en vivo" />
+          </div>
+          <div class="collage-badge">
+            <span class="badge-ticket">🎟️</span>
+            <span>Destacado de la semana</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee Strip -->
+    <div class="marquee-bar" aria-label="Eventos populares">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>SANTIAGO OPEN AIR</span><span class="star">✦</span>
+          <span>FESTIVAL DE JAZZ</span><span class="star">✦</span>
+          <span>TEATRO MUNICIPAL</span><span class="star">✦</span>
+          <span>INDIE SUNSET</span><span class="star">✦</span>
+          <span>AVENTURA EXTREMA</span><span class="star">✦</span>
+          <span>MARATÓN DE SANTIAGO</span><span class="star">✦</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>SANTIAGO OPEN AIR</span><span class="star">✦</span>
+          <span>FESTIVAL DE JAZZ</span><span class="star">✦</span>
+          <span>TEATRO MUNICIPAL</span><span class="star">✦</span>
+          <span>INDIE SUNSET</span><span class="star">✦</span>
+          <span>AVENTURA EXTREMA</span><span class="star">✦</span>
+          <span>MARATÓN DE SANTIAGO</span><span class="star">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eventos Destacados -->
+    <section class="section-featured" id="eventos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Eventos Destacados</h2>
+            <p class="section-filter-status" id="filterStatus" hidden>
+              Mostrando resultados para <strong id="filterLabel"></strong>
+              <button type="button" class="reset-filter-btn" id="resetFilterBtn">Ver todos</button>
+            </p>
+          </div>
+          <button type="button" class="view-all-link" id="toggleAllEventsBtn">Ver catálogo completo →</button>
+        </div>
+
+        <div class="featured-grid" id="eventsGrid">
+          <!-- Renderizado dinámico desde app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Explora por categorías + Trending Top Ventas -->
+    <section class="section-explore" id="explorar">
+      <div class="container explore-layout">
+        <div class="explore-main">
+          <h2 class="section-title">Explora por categorías / Lo más vendido</h2>
+          <div class="category-cards">
+            <article class="cat-card" data-filter-cat="Conciertos" tabindex="0" role="button">
+              <img src="assets/event-1.jpg" alt="Conciertos en vivo" />
+              <div class="cat-card-overlay">
+                <h3>Conciertos</h3>
+                <span>Ver 420+ eventos →</span>
+              </div>
+            </article>
+            <article class="cat-card" data-filter-cat="Festivales" tabindex="0" role="button">
+              <img src="assets/hero-1.jpg" alt="Festivales al aire libre" />
+              <div class="cat-card-overlay">
+                <h3>Festivales</h3>
+                <span>Ver 85+ eventos →</span>
+              </div>
+            </article>
+            <article class="cat-card" data-filter-cat="Teatro" tabindex="0" role="button">
+              <img src="assets/event-2.jpg" alt="Teatro y cultura" />
+              <div class="cat-card-overlay">
+                <h3>Teatro &amp; Cultura</h3>
+                <span>Ver 190+ eventos →</span>
+              </div>
+            </article>
+            <article class="cat-card" data-filter-cat="Actividades" tabindex="0" role="button">
+              <img src="assets/event-3.jpg" alt="Actividades al aire libre" />
+              <div class="cat-card-overlay">
+                <h3>Actividades al aire libre</h3>
+                <span>Ver 310+ eventos →</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="trending-sidebar" aria-label="Top ventas de la semana">
+          <div class="trending-card">
+            <h3 class="trending-title">Trending • Top Ventas</h3>
+            <ul class="trending-list" id="trendingList">
+              <!-- Renderizado dinámico desde app.js -->
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">vibra</span>
+        <p>Tu plataforma de entradas y experiencias en vivo en Chile y Latinoamérica. Compra segura con respaldo digital QR.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explorar</h4>
+          <a href="#eventos" data-filter-cat="Conciertos">Conciertos</a>
+          <a href="#eventos" data-filter-cat="Festivales">Festivales</a>
+          <a href="#eventos" data-filter-cat="Teatro">Teatro &amp; Arte</a>
+          <a href="#eventos" data-filter-cat="Actividades">Aire Libre</a>
+        </div>
+        <div class="footer-col">
+          <h4>Productores</h4>
+          <a href="#" id="footerPublishLink">Publicar un evento</a>
+          <a href="#eventos">Gestión de tickets</a>
+          <a href="#eventos">Control de acceso QR</a>
+        </div>
+        <div class="footer-col">
+          <h4>Soporte</h4>
+          <a href="#eventos">Centro de ayuda</a>
+          <a href="#eventos">Garantía vibra 100%</a>
+          <a href="#eventos">Términos y privacidad</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2027 vibra Tickets &amp; Experiencias. Todos los derechos reservados.</span>
+      <span>Hecho con 💜 para vivir la música y cultura en directo.</span>
+    </div>
+  </footer>
+
+  <!-- Modal: Compra de Tickets -->
+  <div class="modal-backdrop" id="ticketModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalEventTitle">
+      <button type="button" class="modal-close" data-close-modal="ticketModal" aria-label="Cerrar">✕</button>
+      <div class="modal-event-head">
+        <img id="modalEventImg" src="" alt="" />
+        <div>
+          <span class="badge-pill" id="modalEventCat"></span>
+          <h3 id="modalEventTitle"></h3>
+          <p id="modalEventMeta" class="modal-meta"></p>
+        </div>
+      </div>
+
+      <div class="tier-list" id="tierList">
+        <!-- Opciones de localidad -->
+      </div>
+
+      <div class="qty-row">
+        <span>Cantidad de entradas</span>
+        <div class="qty-stepper">
+          <button type="button" id="qtyMinus" aria-label="Disminuir">−</button>
+          <span id="qtyValue">1</span>
+          <button type="button" id="qtyPlus" aria-label="Aumentar">+</button>
+        </div>
+      </div>
+
+      <div class="modal-total-row">
+        <span>Total estimado</span>
+        <strong id="modalTotal">$0</strong>
+      </div>
+
+      <button type="button" class="btn-primary btn-full" id="confirmAddCartBtn">
+        Agregar al Carrito →
+      </button>
+    </div>
+  </div>
+
+  <!-- Drawer: Carrito -->
+  <div class="drawer-backdrop" id="cartDrawer" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="Carrito de compras">
+      <div class="drawer-header">
+        <h3>Tu Carrito</h3>
+        <button type="button" class="modal-close" id="closeCartBtn" aria-label="Cerrar carrito">✕</button>
+      </div>
+      <div class="drawer-body" id="cartItemsContainer">
+        <!-- Items del carrito -->
+      </div>
+      <div class="drawer-footer" id="cartFooter">
+        <div class="drawer-total">
+          <span>Total a pagar</span>
+          <strong id="cartSubtotal">$0</strong>
+        </div>
+        <button type="button" class="btn-primary btn-full" id="checkoutBtn">Finalizar Compra</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal: Ingresar / Publicar -->
+  <div class="modal-backdrop" id="infoModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <button type="button" class="modal-close" data-close-modal="infoModal" aria-label="Cerrar">✕</button>
+      <h3 id="infoModalTitle">Ingresar a vibra</h3>
+      <p id="infoModalDesc" class="modal-meta">Accede a tus entradas digitales y eventos favoritos.</p>
+      <form id="infoModalForm" class="simple-form">
+        <label>
+          <span id="infoField1Label">Correo electrónico</span>
+          <input type="email" id="infoField1" placeholder="tu@correo.cl" required />
+        </label>
+        <label>
+          <span id="infoField2Label">Contraseña</span>
+          <input type="password" id="infoField2" placeholder="••••••••" required />
+        </label>
+        <button type="submit" class="btn-primary btn-full" id="infoSubmitBtn">Continuar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Selector flotante de fondo (3 opciones) -->
+  <div class="bg-switcher" role="group" aria-label="Opciones de fondo">
+    <span class="bg-switcher-label">Fondo:</span>
+    <button type="button" class="bg-opt active" data-bg-opt="aurora">1. Aurora</button>
+    <button type="button" class="bg-opt" data-bg-opt="ritmo">2. Ritmo</button>
+    <button type="button" class="bg-opt" data-bg-opt="malla">3. Malla</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
