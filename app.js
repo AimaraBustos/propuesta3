@@ -651,3 +651,6 @@ try {
 renderEvents();
 renderTrending();
 renderCart();
+if (window.lucide) {
+  window.lucide.createIcons();
+}

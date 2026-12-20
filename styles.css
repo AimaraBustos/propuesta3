@@ -1564,3 +1564,39 @@ button, input, select {
     display: none;
   }
 }
+
+/* ---------------- Lucide Icons ---------------- */
+.lucide-ico {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.1;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+}
+
+.pill-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pill-btn .lucide-ico {
+  width: 15px;
+  height: 15px;
+}
+
+.lucide-bolt {
+  color: #f59e0b;
+  fill: rgba(245, 158, 11, 0.22);
+}
+
+.lucide-ticket {
+  color: #7c3aed;
+}
+
+.lucide-heart {
+  color: #8b5cf6;
+  fill: #8b5cf6;
+  width: 14px;
+  height: 14px;
+}
